@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import AllMeal from "./AllMeal";
-import { addToLS, getFromLS } from "./utils/localStorage";
+import { addToLS, getFromLS, removeFromLS } from "./utils/localStorage";
 
 const MealDB = () => {
     const [search, setSearch] = useState("");
@@ -40,9 +40,16 @@ const MealDB = () => {
         addToLS(item.idMeal);
     }
 
+    const handleRemoveMeal = (id) => {
+        // remove from ui
+        const remainingMeal = meal.filter((item) => item.idMeal !== id);
+        setMeal(remainingMeal);
+        // remove from ls
+        removeFromLS(id);
+    };
     return (
         <div>
-            <AllMeal newMeal={meal} />
+            <AllMeal newMeal={meal} handleRemoveMeal={handleRemoveMeal} />
 
             <div className="text-center">
                 <h1 className="pt-10 text-center text-xl font-medium">

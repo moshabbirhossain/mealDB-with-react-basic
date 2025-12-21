@@ -1,6 +1,5 @@
-// import { useEffect, useState } from "react";
-
-const AllMeal = ({ newMeal }) => {
+import PropTypes from "prop-types";
+const AllMeal = ({ newMeal, handleRemoveMeal }) => {
     return (
         <div>
             <h1 className="text-center text-xl font-medium mt-6">
@@ -20,12 +19,23 @@ const AllMeal = ({ newMeal }) => {
                             <h2 className="card-title">{item.strMeal}</h2>
                             <h2>{item.strCategory}</h2>
                             <h2>{item.strArea}</h2>
+                            <button
+                                onClick={() => handleRemoveMeal(item.idMeal)}
+                                className="btn btn-error"
+                            >
+                                Remove Meal
+                            </button>
                         </div>
                     </div>
                 ))}
             </div>
         </div>
     );
+};
+
+AllMeal.propTypes = {
+    newMeal: PropTypes.array.isRequired,
+    handleRemoveMeal: PropTypes.func.isRequired,
 };
 
 export default AllMeal;

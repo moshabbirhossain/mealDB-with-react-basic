@@ -18,4 +18,10 @@ const addToLS = (id) => {
     saveToLS(meal);
 };
 
-export { addToLS, getFromLS };
+const removeFromLS = (id) => {
+    const meal = getFromLS();
+    const remainingMeal = meal.filter((idx) => idx !== id);
+    saveToLS(remainingMeal);
+};
+
+export { addToLS, getFromLS, removeFromLS };
