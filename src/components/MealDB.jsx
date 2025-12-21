@@ -55,7 +55,9 @@ const MealDB = () => {
                         id=""
                         placeholder="Enter Recipe Name"
                         className="text-center border rounded-xl shadow-lg outline-none py-2 px-4 mt-4 mb-10"
-                        onChange={(e) => setSearch(e.target.value)}
+                        onChange={(e) =>
+                            setSearch(e.target.value.toLocaleLowerCase())
+                        }
                     />
                 </div>
             </div>
